@@ -1,3 +1,5 @@
+> **Heads-up : this was vibe-coded.** Every line in this repo was written in an extended conversation with AI. No human reviewed each commit for correctness line-by-line. Treat it as a hobby-grade tool that happens to work, not as battle-tested software. Contributions, bug reports, and "actually this is wrong" corrections are all very welcome.
+
 # Watchlist Availability
 
 Checks which films from your **Letterboxd** watchlist are streamable via the TMDB API. Results are grouped into two sections — **Free** (free or free-with-ads)
@@ -81,7 +83,7 @@ public watchlist directly (`letterboxd.com/<username>/watchlist/`), page by page
 
 2. Drop the downloaded **ZIP** (or the extracted `watchlist.csv`) into `~/Downloads`.
 3. Press **Enter** in the terminal — the script extracts `watchlist.csv` from the ZIP
-   automatically and deletes the ZIP. No manual unzipping needed.
+   automatically and preserves the ZIP. No manual unzipping needed.
 
 The script also auto-detects `watchlist*.csv` files (both `watchlist.csv` and
 `watchlist-2024-06-01.csv` are accepted).

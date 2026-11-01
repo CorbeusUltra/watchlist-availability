@@ -626,7 +626,7 @@ def _find_letterboxd_zip(downloads_dir: Path) -> Path | None:
 
 
 def _extract_watchlist_from_zip(zip_path: Path, downloads_dir: Path) -> Path:
-    """Extract watchlist.csv from a Letterboxd ZIP, then delete the ZIP.
+    """Extract watchlist.csv from a Letterboxd ZIP, preserving the ZIP.
 
     Returns:
         Path to the extracted watchlist.csv in downloads_dir.
@@ -636,8 +636,6 @@ def _extract_watchlist_from_zip(zip_path: Path, downloads_dir: Path) -> Path:
         entry = next(name for name in zf.namelist() if name.endswith("watchlist.csv"))
         zf.extract(entry, downloads_dir)
         extracted = downloads_dir / entry
-
-    zip_path.unlink()
 
     # If extracted inside a subfolder, move it to downloads_dir root.
     dest = downloads_dir / "watchlist.csv"
@@ -658,7 +656,7 @@ def _prompt_for_csv(
     """Guide the user to export their watchlist, wait for Enter, then locate the CSV.
 
     Accepts either a watchlist*.csv or a Letterboxd export ZIP (auto-extracted,
-    ZIP deleted afterwards). Loops until a file is found.
+    ZIP preserved). Loops until a file is found.
 
     Raises:
         FileNotFoundError: if stdin is not interactive (EOFError), to degrade
@@ -697,7 +695,7 @@ def _prompt_for_csv(
         zip_path = _find_letterboxd_zip(directory)
         if zip_path:
             csv_path = _extract_watchlist_from_zip(zip_path, directory)
-            print(f"  → Extracted watchlist.csv (ZIP {zip_path.name} deleted).")
+            print(f"  → Extracted watchlist.csv (ZIP {zip_path.name} preserved).")
             return csv_path
 
         print(f"  → Still no watchlist*.csv or Letterboxd ZIP found in {directory}. Try again.")

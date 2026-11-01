@@ -783,19 +783,20 @@ class TestFindLetterboxdZip:
 
 
 class TestExtractWatchlistFromZip:
-    def test_extracts_csv_and_deletes_zip(self, tmp_path):
+    def test_extracts_csv_and_preserves_zip(self, tmp_path):
         zip_path = _make_zip(tmp_path, "Name,Year\nAlien,1979")
+        original_zip = zip_path.read_bytes()
         csv_path = wa._extract_watchlist_from_zip(zip_path, tmp_path)
         assert csv_path.exists()
         assert csv_path.read_text().strip() == "Name,Year\nAlien,1979"
-        assert not zip_path.exists()
+        assert zip_path.read_bytes() == original_zip
 
     def test_handles_subfolder_inside_zip(self, tmp_path):
         zip_path = _make_zip(tmp_path, "Name,Year\nAlien,1979", subfolder="letterboxd-2024")
         csv_path = wa._extract_watchlist_from_zip(zip_path, tmp_path)
         assert csv_path == tmp_path / "watchlist.csv"
         assert csv_path.exists()
-        assert not zip_path.exists()
+        assert zip_path.exists()
 
 
 # =========================
@@ -844,8 +845,7 @@ class TestPromptForCsv:
             result = wa._prompt_for_csv(downloads_dir=tmp_path)
         assert result.name == "watchlist.csv"
         assert result.read_text().strip() == "Name,Year\nAlien,1979"
-        # ZIP should be deleted
-        assert not any(tmp_path.glob("*.zip"))
+        assert (tmp_path / "letterboxd.zip").exists()
 
     def test_zip_detected_on_second_enter(self, tmp_path, capsys):
         calls = {"n": 0}
